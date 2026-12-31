@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Students</title>
+</head>
+<body>
+    <h1>Total Students: <%= students.length %></h1>
+    <hr>
+    <% students.forEach((student) => { %>
+        <div>
+            <h2>Name: <%= student.name %></h2>
+            <p>Age: <%= student.age %></p>
+            <p>Course: <%= student.course %></p>
+            <p>Marks: <%= student.marks %></p>
+            <% if (student.marks >= 40) { %>
+                <h3>Pass</h3>
+            <% } else { %>
+                <h3>Fail</h3>
+            <% } %>
+            <% if (student.feesPaid === false) { %>
+                <p>Fees: Not Paid</p>
+            <% } else { %>
+                <p>Fees: Paid</p>
+            <% } %>
+            <% if (student.marks >= 80) { %>
+                <p>Performance: Excellent</p>
+            <% } else if (student.marks >= 50) { %>
+                <p>Performance: Average</p>
+            <% } else { %>
+                <p>Performance: Needs Improvement</p>
+            <% } %>
+            <a href="/student/<%= student.id %>">
+                View Details
+            </a>
+            <hr>
+        </div>
+    <% }) %>
+</body>
+</html>
+
